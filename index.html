@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Cell Explorer - Interactive Cell Biology</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <h1>3D Cell Explorer</h1>
+            <p class="subtitle">Interactive Cell Biology Models</p>
+        </header>
+
+        <!-- Tab Navigation -->
+        <div class="tabs">
+            <button class="tab-btn active" data-cell="normal_cell">Normal Cell</button>
+            <button class="tab-btn" data-cell="adult_stem_cell">Adult Stem Cell</button>
+            <button class="tab-btn" data-cell="embryonic_stem_cell">Embryonic Stem Cell</button>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- 3D Canvas Container -->
+            <div class="canvas-container">
+                <canvas id="canvas3d"></canvas>
+                
+                <!-- Controls Overlay -->
+                <div class="controls-overlay">
+                    <button class="control-btn" id="toggleRotation" title="Toggle Auto-Rotation">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/>
+                        </svg>
+                    </button>
+                    <button class="control-btn" id="toggleLabels" title="Toggle Labels">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 7h16M4 12h16M4 17h10"/>
+                        </svg>
+                    </button>
+                    <button class="control-btn" id="resetView" title="Reset View">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                            <path d="M3 3v5h5"/>
+                        </svg>
+                    </button>
+                    <button class="control-btn" id="zoomIn" title="Zoom In">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.35-4.35M11 8v6M8 11h6"/>
+                        </svg>
+                    </button>
+                    <button class="control-btn" id="zoomOut" title="Zoom Out">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.35-4.35M8 11h6"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Labels Container -->
+                <div id="labelsContainer"></div>
+            </div>
+
+            <!-- Info Panel -->
+            <div class="info-panel">
+                <div class="panel-section">
+                    <h2 id="cellTitle">Normal Cell (Somatic Cell)</h2>
+                    <p id="cellDescription" class="description"></p>
+                </div>
+
+                <div class="panel-section">
+                    <h3>Characteristics</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">Cell Cycle:</span>
+                            <span id="cellCycle" class="info-value"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Cycle Duration:</span>
+                            <span id="cycleDuration" class="info-value"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Nucleus Size:</span>
+                            <span id="nucleusSize" class="info-value"></span>
+                        </div>
+                    </div>
+                    <p id="cellCharacteristics" class="characteristics"></p>
+                </div>
+
+                <div class="panel-section">
+                    <h3>Selected Organelle</h3>
+                    <div id="organelleInfo" class="organelle-info">
+                        <p class="hint">Click on an organelle to view details</p>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3>Organelle Legend</h3>
+                    <div id="legendContainer" class="legend-container"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Three.js Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
